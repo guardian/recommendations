@@ -101,6 +101,7 @@ This repository document [principles](#principles), standards and [guidelines](#
   - [Github Rulesets](github-rulesets.md)
 -   [Inclusive Communication](inclusive-communication.md)
 -   [Logging](logging.md)
+-   [mise](mise.md)
 - Publishing software libraries
   - [NPM packages](npm-packages.md)
   - [Maven Central for Scala, Kotlin & other JVM-based languages](publishing-libraries-to-maven-central.md)
