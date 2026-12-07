@@ -2,8 +2,9 @@
 
 The software we develop often depends on standalone packaged libraries.
 Managing these dependencies is crucial to delivery: we need processes that yield
-consistent results in all environments, whether on a developer’s machine or a
-deploys. Most languages have package manager which aim to solve this issue.
+consistent results in all environments, whether on a developer’s machine or in
+a deployment environment. Most languages have package managers that aim to
+solve this issue.
 
 ## [Semantic Versioning][]
 
@@ -15,10 +16,22 @@ deploys. Most languages have package manager which aim to solve this issue.
 >
 > Additional labels for pre-release and build metadata are available as extensions to the `major`.`minor`.`patch` format.
 
-[Dependabot][] automatically scans the dependencies of your projects and suggest upgrades.
+[Dependabot][] automatically scans the dependencies of your projects and
+suggests upgrades.
 
 [Semantic Versioning]: https://semver.org/
 [Dependabot]: https://github.com/guardian/configs/blob/main/.github/dependabot.yml
+
+# Tooling Dependencies
+
+Dependencies for development tools, including Java, SBT, Node.js, and Node.js
+package managers, should be managed with [mise](mise.md) and a
+[tool versions file](https://github.com/guardian/devenv/blob/main/.tool-versions).
+If patch versions cannot be managed automatically, pin only the major version.
+The Guardian's default mise settings apply a seven-day cooldown to new versions.
+
+mise is also included in Guardian's standard
+[development container setup](https://github.com/guardian/devenv/blob/main/docs/containerised-development/containerised-development.md).
 
 ## Scala: SBT Dependencies
 
@@ -30,15 +43,16 @@ See the [Scala-specific recommendations](./scala.md)
 
 ### Specifying dependencies
 
-Dependencies in JavaScript can be either imported directly from a URL,
-or managed with Node and a build system based on `package.json` declaration.
+The Guardian does not recommend a specific package manager. All modern
+JavaScript package managers support frozen dependency versions. Consider using
+[pnpm](https://pnpm.io/), which is a reasonable choice and widely used
+throughout the estate.
 
-When using a package manager, use a lock file to prevent prevent mismatches in transitive
-dependencies between environments.
-Ensure that all dependencies in deployed applications are pinned to a `patch` version.
-This provides more [consistency and safety between the `package.json` file and the lockfile](https://docs.renovatebot.com/dependency-pinning/#what-a-lock-file-doesnt-do-for-you). Always use
-`npm ci`/`yarn install --frozen-lockfile`/`pnpm install --frozen-lockfile` in CI to ensure
-that the lock file is respected.
+If you are not using a standard JavaScript package manager, make sure that it
+works correctly with Dependabot.
+
+Always use `npm ci`, `yarn install --frozen-lockfile`, or
+`pnpm install --frozen-lockfile` in CI to ensure that the lock file is respected.
 
 
 Why not pinning dependencies in applications is dangerous:
