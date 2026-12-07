@@ -51,6 +51,9 @@ If you are using a supported domain (notably not theguardian.com), you can cloud
 Docs:
 - [CDK](https://guardian.github.io/cdk/classes/constructs_dns.GuCname.html)
 - [cloudformation](https://github.com/guardian/cfn-private-resource-types/tree/main/dns/guardian-dns-record-set-type/docs) docs.
-- [underlying lambda](https://github.com/guardian/cfn-private-resource-types/tree/36798a5048cbd702710bf5daac1f101d04d18bdd/packages/dns-change-executor)
+- [underlying lambda](https://github.com/guardian/cfn-private-resource-types/tree/main/packages/dns-change-executor)
+
+> [!IMPORTANT]
+> If you are adding a `gutools.co.uk` domain, you should add it to the [allow list in the underlying lambda](https://github.com/guardian/cfn-private-resource-types/blob/main/packages/dns-change-executor/src/allowed-domains.ts). This allows the lambda to create the DNS record.
 
 If you have an existing domain that's administered in NS1 and want to migrate it to CDK, see [the EC2 migration docs](https://github.com/guardian/cdk/blob/main/docs/migration-guide-ec2.md#stage-2-switch-dns).
